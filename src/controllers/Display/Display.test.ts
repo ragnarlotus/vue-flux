@@ -42,3 +42,23 @@ describe('Display.updateSize', () => {
                 expect(display.size.height.value).toBeCloseTo(150);
         });
 });
+
+describe('Display resize listener', () => {
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it('clears the pending resize update when removing the listener', () => {
+		vi.useFakeTimers();
+		const display = new Display(createNodeRef());
+
+		display.addResizeListener();
+		window.dispatchEvent(new Event('resize'));
+
+		expect(display.timers.timers.displayResize).toBeDefined();
+
+		display.removeResizeListener();
+
+		expect(display.timers.timers.displayResize).toBeUndefined();
+	});
+});

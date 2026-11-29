@@ -22,7 +22,13 @@ export default defineConfigWithVueTs(
 
 	{
 		...pluginVitest.configs.recommended,
-		files: ['src/**/__tests__/*'],
+		files: [
+			'src/**/*.test.{ts,tsx}',
+			'src/**/*.spec.{ts,tsx}',
+			'src/**/__test__/**/*.{ts,tsx}',
+			'src/**/__tests__/**/*.{ts,tsx}',
+		],
+		ignores: ['src/playgrounds/**'],
 	},
 	skipFormatting,
 	{

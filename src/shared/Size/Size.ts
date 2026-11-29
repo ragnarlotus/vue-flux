@@ -1,5 +1,5 @@
 import { ref, type Ref } from 'vue';
-import { Maths } from '../';
+import { aspectRatio } from '../Maths/Maths';
 
 export default class Size {
 	width: Ref<null | number> = ref(null);
@@ -36,7 +36,7 @@ export default class Size {
 			throw new RangeError('Could not get aspect ratio due to invalid size');
 		}
 
-		return Maths.aspectRatio(this.toValue() as { width: number; height: number });
+		return aspectRatio(this.toValue() as { width: number; height: number });
 	}
 
 	clone() {

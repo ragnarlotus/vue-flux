@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import { Resource } from '.';
+import type Resource from './Resource';
 import ResizeTypes from './ResizeTypes';
 
 export type ResizeType = keyof typeof ResizeTypes;

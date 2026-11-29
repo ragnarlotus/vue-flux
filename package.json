@@ -23,7 +23,7 @@
 	"files": [
 		"dist"
 	],
-	"types": "./dist/vue-flux.d.ts",
+	"types": "./dist/lib.d.ts",
 	"engines": {
 		"node": "^20.19.0 || >=22.12.0"
 	},
@@ -31,17 +31,19 @@
 		"dev": "vite",
 		"build": "run-p type-check \"build-only {@}\" --",
 		"preview": "vite preview",
-		"test:coverage": "vitest run --coverage --watch",
-		"test:unit": "vitest",
-		"build-only": "vite build && npm run verify-package",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"build-only": "vite build --config vite.lib.config.ts && npm run verify-package",
 		"verify-package": "node scripts/verify-package.mjs",
-		"type-check": "vue-tsc --build",
-		"lint": "eslint . --fix",
+		"type-check": "vue-tsc --build tsconfig.app.json",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
 		"format": "prettier --write src/"
 	},
 	"exports": {
 		".": {
-			"types": "./dist/vue-flux.d.ts",
+			"types": "./dist/lib.d.ts",
 			"import": "./dist/vue-flux.js",
 			"require": "./dist/vue-flux.cjs"
 		},
@@ -64,33 +66,32 @@
 		"vue": "^3.5.0"
 	},
 	"devDependencies": {
-		"@microsoft/api-extractor": "^7.58.12",
 		"@tailwindcss/vite": "^4.3.3",
-		"@tsconfig/node22": "^22.0.5",
-		"@types/jsdom": "^28.0.3",
-		"@types/node": "^22.20.1",
+		"@tsconfig/node22": "^22.0.6",
+		"@types/jsdom": "^30.0.0",
+		"@types/node": "^26.4.0",
 		"@vitejs/plugin-vue": "^6.0.8",
-		"@vitest/coverage-v8": "^4.1.10",
-		"@vitest/eslint-plugin": "^1.6.24",
+		"@vitest/coverage-v8": "^4.1.11",
+		"@vitest/eslint-plugin": "^1.6.27",
 		"@vue/eslint-config-prettier": "^10.2.0",
 		"@vue/eslint-config-typescript": "^14.9.0",
-		"@vue/test-utils": "^2.4.11",
+		"@vue/test-utils": "^2.5.0",
 		"@vue/tsconfig": "^0.9.1",
-		"eslint": "^10.8.0",
+		"eslint": "^10.9.1",
 		"eslint-plugin-vue": "~10.10.0",
 		"jiti": "^2.7.0",
-		"jsdom": "^29.1.1",
-		"npm-run-all2": "^9.0.2",
+		"jsdom": "^30.0.1",
+		"npm-run-all2": "^9.0.3",
 		"prettier": "3.9.6",
-		"sass": "^1.102.0",
+		"sass": "^1.103.1",
 		"tailwindcss": "^4.3.3",
-		"typescript": "~5.9.3",
-		"vite": "^8.1.5",
+		"typescript": "~6.0.3",
+		"vite": "^8.2.2",
 		"vite-plugin-dts": "^5.0.3",
 		"vite-plugin-vue-devtools": "^8.2.1",
-		"vitest": "^4.1.10",
-		"vue": "^3.5.40",
+		"vitest": "^4.1.11",
+		"vue": "^3.5.42",
 		"vue-cosk": "^1.0.0",
-		"vue-tsc": "^3.3.8"
+		"vue-tsc": "^3.3.11"
 	}
 }

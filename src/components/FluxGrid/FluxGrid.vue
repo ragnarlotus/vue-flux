@@ -2,7 +2,7 @@
 	import { ref, reactive, computed, type Ref, onBeforeUpdate } from 'vue';
 	import useComponent from '../useComponent';
 	import type { FluxGridProps } from './types';
-	import { FluxCube } from '../';
+	import FluxCube from '../FluxCube/FluxCube.vue';
 	import type { ComponentStyles, FluxComponent } from '../types';
 	import { GridFactory, getRowNumber, getColNumber } from './factories';
 

@@ -1,6 +1,6 @@
 import { type Ref, ref } from 'vue';
 import Timers from '../Timers/Timers';
-import type { VueFluxConfig } from '../../components';
+import type { VueFluxConfig } from '../../components/VueFlux/types';
 
 export default class Mouse {
 	isOver: Ref<boolean> = ref(false);

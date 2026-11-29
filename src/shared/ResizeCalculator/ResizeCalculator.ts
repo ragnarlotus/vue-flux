@@ -1,5 +1,7 @@
-import { type ResizeType, ResizeTypes } from '../../resources';
-import { Size, Position } from '../';
+import ResizeTypes from '../../resources/ResizeTypes';
+import type { ResizeType } from '../../resources/types';
+import Position from '../Position/Position';
+import Size from '../Size/Size';
 
 export enum Orientations {
 	landscape = 'landscape',

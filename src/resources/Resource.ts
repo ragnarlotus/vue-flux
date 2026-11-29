@@ -1,7 +1,10 @@
 import { computed, ref, type Ref } from 'vue';
-import { Size, Position, ResizeCalculator } from '../shared';
+import type Position from '../shared/Position/Position';
+import ResizeCalculator from '../shared/ResizeCalculator/ResizeCalculator';
+import Size from '../shared/Size/Size';
+import ResizeTypes from './ResizeTypes';
+import Statuses from './Statuses';
 import type { DisplayParameter, ResizedProps, ResizeType, TransitionParameter } from './types';
-import { Statuses, ResizeTypes } from './';
 
 export default abstract class Resource {
 	src: string;

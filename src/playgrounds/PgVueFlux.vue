@@ -1,5 +1,13 @@
 <script setup lang="ts">
-	import { computed, reactive, ref, type Ref, shallowReactive, watchEffect } from 'vue';
+	import {
+		computed,
+		reactive,
+		ref,
+		type Ref,
+		shallowReactive,
+		shallowRef,
+		watchEffect,
+	} from 'vue';
 	import { Img } from '../resources';
 	import {
 		Fade,
@@ -27,17 +35,17 @@
 	import { VueFlux } from '../components';
 	import PgButton from './components/PgButton.vue';
 	import ResizeTypes from '../resources/ResizeTypes';
-	import { Directions } from '../controllers';
+	import { Directions, Statuses } from '../controllers';
 
 	const $vueFlux: Ref<null | InstanceType<typeof VueFlux>> = ref(null);
 
 	const options = shallowReactive({
-		allowFullscreen: true,
+		allowFullscreen: false,
 		allowToSkipTransition: true,
 		aspectRatio: '16:9',
 		autohideTime: 2500,
 		autoplay: false,
-		bindKeys: true,
+		bindKeys: false,
 		enableGestures: false,
 		infinite: true,
 		delay: 5000,
@@ -61,7 +69,7 @@
 		lazyLoadAfter: 'Lazy load after',
 	} as const;
 
-	const images = [];
+	const images: Img[] = [];
 	for (let i = 1; i <= 20; i++) {
 		const fileName = i.toString().padStart(2, '0');
 		const image = new Img(
@@ -72,7 +80,15 @@
 		images.push(image);
 	}
 
-	const rscs = shallowReactive(images);
+	const rscs = shallowRef([...images]);
+
+	function selectAllResources() {
+		rscs.value = [...images];
+	}
+
+	function clearResources() {
+		rscs.value = [];
+	}
 
 	const transitions = {
 		Blinds2D,
@@ -223,6 +239,29 @@
 			</fieldset>
 		</div>
 
+		<div class="mb-6 flex flex-col gap-4 text-white lg:flex-row">
+			<fieldset class="w-full rounded border border-sky-700 px-4 pb-4 text-white">
+				<legend class="px-2 font-semibold">Resources</legend>
+
+				<div class="mb-4 flex gap-4">
+					<PgButton @click="selectAllResources">All</PgButton>
+					<PgButton @click="clearResources">None</PgButton>
+				</div>
+
+				<div class="flex flex-wrap gap-x-6 gap-y-2">
+					<label
+						v-for="image in images"
+						:key="image.src"
+						class="m-0 flex gap-2 whitespace-nowrap"
+					>
+						<input v-model="rscs" :value="image" type="checkbox" />
+
+						{{ image.caption }}
+					</label>
+				</div>
+			</fieldset>
+		</div>
+
 		<div class="block sm:block md:block lg:flex">
 			<div class="overflow-hidden lg:w-3/4">
 				<VueFlux
@@ -279,8 +318,18 @@
 
 		<div v-if="$vueFlux" class="mt-6 flex">
 			<PgButton class="mr-4 p-1 w-1/3" @click="$vueFlux.show()">Next</PgButton>
-			<PgButton class="mr-4 p-1 w-1/3" @click="$vueFlux.play()">Play</PgButton>
-			<PgButton class="p-1 w-1/3 mr-0" @click="$vueFlux.stop()">Stop</PgButton>
+			<PgButton
+				class="mr-4 p-1 w-1/3"
+				:active="$vueFlux.getPlayer().status.value === Statuses.playing"
+				@click="$vueFlux.play()"
+				>Play</PgButton
+			>
+			<PgButton
+				class="p-1 w-1/3 mr-0"
+				:active="$vueFlux.getPlayer().status.value === Statuses.stopped"
+				@click="$vueFlux.stop()"
+				>Stop</PgButton
+			>
 		</div>
 	</div>
 </template>

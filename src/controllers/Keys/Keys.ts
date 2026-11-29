@@ -1,5 +1,6 @@
-import type { VueFluxConfig } from '../../components';
-import { Directions, Player } from '../';
+import type { VueFluxConfig } from '../../components/VueFlux/types';
+import Directions from '../Player/Directions';
+import type Player from '../Player/Player';
 
 export default class Keys {
 	config: VueFluxConfig;
