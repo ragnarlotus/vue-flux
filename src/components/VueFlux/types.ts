@@ -1,7 +1,10 @@
-import { Resource, type ResourceWithOptions } from '../../resources';
-import type { TransitionWithOptions } from '../../transitions';
-import { type Direction, PlayerResource, PlayerTransition } from '../../controllers/Player';
-import { type Component } from 'vue';
+import type { Component } from 'vue';
+import type PlayerResource from '../../controllers/Player/Resource';
+import type PlayerTransition from '../../controllers/Player/Transition';
+import type { Direction } from '../../controllers/Player/types';
+import type Resource from '../../resources/Resource';
+import type { ResourceWithOptions } from '../../resources/types';
+import type { TransitionWithOptions } from '../../transitions/types';
 
 export interface VueFluxOptions {
 	allowFullscreen?: boolean;

@@ -1,13 +1,16 @@
 import { shallowReactive, nextTick, type Ref, ref } from 'vue';
-import {
-	Resources,
-	Transitions,
-	type ResourceIndex,
-	type TransitionIndex,
-} from '../../repositories';
-import { PlayerResource, PlayerTransition, Directions, type Direction, Statuses } from './';
-import type { FluxComponent, VueFluxConfig, VueFluxEmits } from '../../components';
-import { Timers } from '../';
+import Resources from '../../repositories/Resources/Resources';
+import type { ResourceIndex } from '../../repositories/Resources/types';
+import Transitions from '../../repositories/Transitions/Transitions';
+import type { TransitionIndex } from '../../repositories/Transitions/types';
+import type { FluxComponent } from '../../components/types';
+import type { VueFluxConfig, VueFluxEmits } from '../../components/VueFlux/types';
+import type Timers from '../Timers/Timers';
+import Directions from './Directions';
+import PlayerResource from './Resource';
+import Statuses from './Statuses';
+import PlayerTransition from './Transition';
+import type { Direction } from './types';
 
 export default class Player {
 	resource: PlayerResource;
@@ -48,7 +51,7 @@ export default class Player {
 
 		const rsc = this.resources?.find(resourceIndex, resource.current?.index);
 
-		timers.set('transition', delay || rsc?.options.delay || config.delay, () => {
+		timers.set('transition', delay ?? rsc?.options.delay ?? config.delay, () => {
 			this.show(resourceIndex);
 		});
 
@@ -104,7 +107,7 @@ export default class Player {
 	async show(
 		resourceIndex: number | Direction = Directions.next,
 		transitionIndex: number | Direction = Directions.next,
-	) {
+	): Promise<void> {
 		if (!this.isReadyToShow()) {
 			return;
 		}
@@ -115,7 +118,7 @@ export default class Player {
 			if (config.allowToSkipTransition) {
 				await this.end(true);
 
-				this.show(resourceIndex, transitionIndex);
+				return this.show(resourceIndex, transitionIndex);
 			}
 
 			return;
@@ -180,7 +183,7 @@ export default class Player {
 		}
 
 		if (this.shouldPlayNext()) {
-			timers.set('transition', resource.current.options.delay || config.delay, () => {
+			timers.set('transition', resource.current.options.delay ?? config.delay, () => {
 				this.show();
 			});
 		}

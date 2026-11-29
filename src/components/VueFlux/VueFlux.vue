@@ -1,7 +1,13 @@
 <script setup lang="ts">
 	import { onMounted, onUnmounted, ref, reactive, computed, watch, type Ref, toRaw } from 'vue';
-	import * as Controllers from '../../controllers';
-	import { type FluxComponent, FluxTransition } from '../';
+	import Display from '../../controllers/Display/Display';
+	import Keys from '../../controllers/Keys/Keys';
+	import Mouse from '../../controllers/Mouse/Mouse';
+	import Player from '../../controllers/Player/Player';
+	import Timers from '../../controllers/Timers/Timers';
+	import Touches from '../../controllers/Touches/Touches';
+	import FluxTransition from '../FluxTransition/FluxTransition.vue';
+	import type { FluxComponent } from '../types';
 	import type { VueFluxProps, VueFluxEmits, VueFluxConfig } from './types';
 	import { default as PlayerStatuses } from '../../controllers/Player/Statuses';
 
@@ -29,14 +35,14 @@
 		lazyLoadAfter: 5,
 	});
 
-	const timers = new Controllers.Timers();
-	const player = new Controllers.Player(config, timers, emit);
+	const timers = new Timers();
+	const player = new Player(config, timers, emit);
 	const resources = player.resources;
 	const transitions = player.transitions;
-	const display = new Controllers.Display($el, config, timers, emit);
-	const keys = new Controllers.Keys(config, player);
-	const mouse = new Controllers.Mouse();
-	const touches = new Controllers.Touches();
+	const display = new Display($el, config, timers, emit);
+	const keys = new Keys(config, player);
+	const mouse = new Mouse();
+	const touches = new Touches();
 
 	const setup = () => {
 		Object.assign(config, props.options);
@@ -44,10 +50,14 @@
 		keys.setup();
 	};
 
-	watch(props.options, () => {
-		setup();
-		emit('optionsUpdated');
-	});
+	watch(
+		() => props.options,
+		() => {
+			setup();
+			emit('optionsUpdated');
+		},
+		{ deep: true },
+	);
 
 	async function updateProp(propName: 'rscs' | 'transitions') {
 		const wasPlaying = player.status.value === PlayerStatuses.playing;
@@ -99,7 +109,7 @@
 	}
 
 	watch(
-		props.transitions,
+		() => [...props.transitions],
 		async () => {
 			await updateProp('transitions');
 			emit('transitionsUpdated');
@@ -152,7 +162,7 @@
 		show: player.show.bind(player),
 		play: player.play.bind(player),
 		stop: player.stop.bind(player),
-		getPlayer: () => player as Controllers.Player,
+		getPlayer: () => player as Player,
 		size: display.size,
 	});
 

@@ -1,5 +1,6 @@
 import { type Component, shallowReactive } from 'vue';
-import { Directions, type Direction } from '../../controllers/Player';
+import Directions from '../../controllers/Player/Directions';
+import type { Direction } from '../../controllers/Player/types';
 import type { TransitionIndex } from './types';
 import type { TransitionWithOptions } from '../../transitions/types';
 import TransitionsMapper from './TransitionsMapper';

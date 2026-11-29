@@ -145,12 +145,12 @@
 
 		const elementRect = $el.value!.getBoundingClientRect();
 
-		if (holder === window) {
-			view.top = elementRect.top + window.scrollY;
-		} else {
+		if (holder instanceof Element) {
 			const holderRect = holder.getBoundingClientRect();
 
 			view.top = elementRect.top - holderRect.top + holder.scrollTop;
+		} else {
+			view.top = elementRect.top + holder.scrollY;
 		}
 
 		rsc.displaySize.update(display);

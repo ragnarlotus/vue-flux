@@ -1,8 +1,8 @@
-import { Resource } from '../resources';
 import type { CSSProperties, Component } from 'vue';
-import type { Direction } from '../controllers/Player';
-import { Size } from '../shared';
-import type { FluxComponent } from '../components';
+import type { FluxComponent } from '../components/types';
+import type { Direction } from '../controllers/Player/types';
+import type Resource from '../resources/Resource';
+import type Size from '../shared/Size/Size';
 
 export interface TransitionProps {
 	size: Size;

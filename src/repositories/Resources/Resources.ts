@@ -1,10 +1,13 @@
 import { type Ref, ref, shallowReactive } from 'vue';
-import { Resource, type ResourceWithOptions } from '../../resources';
-import { Size, ResourceLoader } from '../../shared';
-import { type Direction, Directions } from '../../controllers/Player';
-import type { ResourceIndex } from './types';
+import type Resource from '../../resources/Resource';
+import type { ResourceWithOptions } from '../../resources/types';
+import ResourceLoader from '../../shared/ResourceLoader/ResourceLoader';
+import type Size from '../../shared/Size/Size';
+import Directions from '../../controllers/Player/Directions';
+import type { Direction } from '../../controllers/Player/types';
+import type { VueFluxEmits } from '../../components/VueFlux/types';
 import ResourcesMapper from './ResourcesMapper';
-import type { VueFluxEmits } from '../../components';
+import type { ResourceIndex } from './types';
 
 export default class Resources {
 	list: ResourceWithOptions[] = shallowReactive([]);
@@ -70,6 +73,11 @@ export default class Resources {
 		this.list.splice(0);
 
 		const resources = ResourcesMapper.withOptions(rscs);
+
+		if (resources.length === 0) {
+			this.loader.value = null;
+			return Promise.resolve();
+		}
 
 		const updatePromise = new Promise<void>((resolve, reject) => {
 			this.loader.value = new ResourceLoader(

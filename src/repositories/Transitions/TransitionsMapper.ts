@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import type { TransitionComponent, TransitionWithOptions } from '../../transitions';
+import type { TransitionComponent, TransitionWithOptions } from '../../transitions/types';
 
 export default class TransitionsMapper {
 	static withOptions(transitions: (Component | TransitionWithOptions)[]) {

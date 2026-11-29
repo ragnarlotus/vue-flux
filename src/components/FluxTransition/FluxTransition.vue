@@ -10,7 +10,8 @@
 		type Component,
 	} from 'vue';
 	import type { FluxTransitionProps } from './types';
-	import type { TransitionComponent } from '../../transitions';
+	import type { TransitionComponent } from '../../transitions/types';
+	import Timers from '../../controllers/Timers/Timers';
 
 	const props = withDefaults(defineProps<FluxTransitionProps>(), {
 		options: () => ({}),
@@ -18,6 +19,7 @@
 
 	const $el: Ref<null | HTMLDivElement> = ref(null);
 	const $transition: Ref<null | Component> = ref(null);
+	const timers = new Timers();
 
 	const emit = defineEmits(['ready', 'start', 'end']);
 
@@ -74,10 +76,12 @@
 			($transition.value as TransitionComponent).onPlay();
 		}
 
-		setTimeout(() => end(), duration.value);
+		timers.set('transitionEnd', duration.value, end);
 	}
 
 	function end() {
+		timers.clear('transitionEnd');
+
 		emit('end', {
 			transition: props.transition,
 			from: props.from,
@@ -88,6 +92,8 @@
 	}
 
 	onUnmounted(() => {
+		timers.clear('transitionEnd');
+
 		if (props.displayComponent) {
 			props.displayComponent.show();
 		}
