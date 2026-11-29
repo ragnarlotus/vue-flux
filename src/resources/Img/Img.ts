@@ -1,6 +1,8 @@
-import { FluxImage } from '../../components';
-import { Resource, Statuses, ResizeTypes } from '../';
-import { Size } from '../../shared';
+import FluxImage from '../../components/FluxImage/FluxImage.vue';
+import Size from '../../shared/Size/Size';
+import ResizeTypes from '../ResizeTypes';
+import Resource from '../Resource';
+import Statuses from '../Statuses';
 import type { DisplayParameter, ResizeType, TransitionParameter } from '../types';
 
 export default class Img extends Resource {

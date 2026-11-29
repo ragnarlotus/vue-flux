@@ -1,4 +1,5 @@
-import { Transitions, type TransitionIndex } from '../../repositories';
+import type Transitions from '../../repositories/Transitions/Transitions';
+import type { TransitionIndex } from '../../repositories/Transitions/types';
 
 export default class PlayerTransition {
 	current: TransitionIndex | null = null;

@@ -1,5 +1,5 @@
 import type { CSSProperties, Component } from 'vue';
-import { Resource } from '../resources';
+import type Resource from '../resources/Resource';
 import { Size, Position } from '../shared';
 
 export interface ComponentProps {

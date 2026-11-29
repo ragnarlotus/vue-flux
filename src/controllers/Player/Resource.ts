@@ -1,4 +1,5 @@
-import { Resources, type ResourceIndex } from '../../repositories';
+import type Resources from '../../repositories/Resources/Resources';
+import type { ResourceIndex } from '../../repositories/Resources/types';
 
 export default class PlayerResource {
 	current: ResourceIndex | null = null;

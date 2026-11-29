@@ -1,5 +1,9 @@
-import type { VueFluxConfig } from '../../components';
-import { Directions, Display, Mouse, Player, Timers } from '../';
+import type { VueFluxConfig } from '../../components/VueFlux/types';
+import type Display from '../Display/Display';
+import type Mouse from '../Mouse/Mouse';
+import Directions from '../Player/Directions';
+import type Player from '../Player/Player';
+import type Timers from '../Timers/Timers';
 
 export default class Touches {
 	startX = 0;

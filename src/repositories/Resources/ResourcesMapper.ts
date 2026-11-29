@@ -1,4 +1,5 @@
-import { Resource, type ResourceWithOptions } from '../../resources';
+import type Resource from '../../resources/Resource';
+import type { ResourceWithOptions } from '../../resources/types';
 
 export default class ResourcesMapper {
 	static withOptions(rscs: (Resource | ResourceWithOptions)[]) {

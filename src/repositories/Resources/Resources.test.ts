@@ -16,6 +16,25 @@ describe('repositories: Resources', () => {
 		height: 360,
 	});
 
+	describe('without resources', () => {
+		beforeEach(() => {
+			vi.clearAllMocks();
+			repo = new ResourcesRepository(emit);
+		});
+
+		it.each([
+			['without lazy loading', 0],
+			['with lazy loading', 5],
+		])('finishes updating %s without starting the resource loader', async (_, numToPreload) => {
+			await expect(repo.update([], numToPreload, size)).resolves.toBeUndefined();
+
+			expect(repo.list).toHaveLength(0);
+			expect(repo.loader.value).toBeNull();
+			expect(emit).not.toHaveBeenCalledWith('resourcesPreloadStart');
+			expect(emit).not.toHaveBeenCalledWith('resourcesPreloadEnd');
+		});
+	});
+
 	describe('width preloading', () => {
 		beforeEach(async () => {
 			vi.clearAllMocks();
@@ -90,13 +109,13 @@ describe('repositories: Resources', () => {
 			await repo.update(resources, resourcesToPreload, size);
 		});
 
-		it('emits resourcesLazyloadStart when start lazy loading', () =>
+		it('emits resourcesLazyloadStart when lazy loading starts', () =>
 			new Promise<void>((done) => {
 				expect(emit).toHaveBeenCalledWith('resourcesLazyloadStart');
 				done();
 			}));
 
-		it('emits resourcesLazyloadStart when start lazy loading', () =>
+		it('emits resourcesLazyloadEnd when lazy loading finishes', () =>
 			new Promise<void>((done) => {
 				expect(repo.list).toHaveLength(numResources);
 				expect(emit).toHaveBeenCalledWith('resourcesLazyloadEnd');

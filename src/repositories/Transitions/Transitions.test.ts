@@ -1,13 +1,14 @@
-import { Directions } from '../../controllers';
+import type { Component } from 'vue';
+import Directions from '../../controllers/Player/Directions';
 import { default as TransitionsRepository } from './Transitions';
 
-function transitionsFactory(numTransitions: number) {
-	return new Array(numTransitions).fill({});
+function transitionsFactory(numTransitions: number): Component[] {
+	return Array.from({ length: numTransitions }, (_, index) => ({ name: `Transition${index}` }));
 }
 
 describe('repositories: Transitions', () => {
 	let repo: TransitionsRepository;
-	let transitions: object[];
+	let transitions: Component[];
 
 	beforeEach(() => {
 		repo = new TransitionsRepository();
@@ -63,13 +64,11 @@ describe('repositories: Transitions', () => {
 		);
 	});
 
-	it('gets fist the transition by order next', () => {
+	it('wraps from the last transition to the first on next', () => {
 		transitions = transitionsFactory(5);
 		repo.update(transitions);
 
-		expect(repo.getByOrder(Directions.next, 4).component).toBe(
-			transitions[3]
-		);
+		expect(repo.getByOrder(Directions.next, 4).component).toBe(transitions[0]);
 	});
 
 	it('gets the transition by order previous', () => {
@@ -81,12 +80,10 @@ describe('repositories: Transitions', () => {
 		);
 	});
 
-	it('gets the last transition by order previous', () => {
+	it('wraps from the first transition to the last on previous', () => {
 		transitions = transitionsFactory(5);
 		repo.update(transitions);
 
-		expect(repo.getByOrder(Directions.prev, 0).component).toBe(
-			transitions[1]
-		);
+		expect(repo.getByOrder(Directions.prev, 0).component).toBe(transitions[4]);
 	});
 });

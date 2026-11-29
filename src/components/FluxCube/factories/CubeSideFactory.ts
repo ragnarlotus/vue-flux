@@ -2,7 +2,7 @@ import { Position } from '../../../shared';
 import { Resource } from '../../../resources';
 import type { Side, SideProps } from '../types';
 import SideTransformFactory from './SideTransformFactory';
-import { FluxImage } from '../../';
+import FluxImage from '../../FluxImage/FluxImage.vue';
 import type { CSSProperties } from 'vue';
 
 export default class CubeSideFactory {

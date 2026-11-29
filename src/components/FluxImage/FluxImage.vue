@@ -3,7 +3,7 @@
 	import useComponent from '../useComponent';
 	import type { FluxImageProps } from './types';
 	import type { ComponentStyles } from '../types';
-	import { Statuses } from '../../resources';
+	import Statuses from '../../resources/Statuses';
 
 	const props = defineProps<FluxImageProps>();
 

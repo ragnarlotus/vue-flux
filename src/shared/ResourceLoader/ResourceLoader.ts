@@ -1,6 +1,6 @@
 import { type Ref, ref } from 'vue';
-import { Size } from '../';
-import type { ResourceWithOptions } from '../../resources';
+import type { ResourceWithOptions } from '../../resources/types';
+import type Size from '../Size/Size';
 
 export default class ResourceLoader {
 	rscs: ResourceWithOptions[] = [];

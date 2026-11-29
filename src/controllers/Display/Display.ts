@@ -1,6 +1,6 @@
 import { nextTick, type Ref, type Component } from 'vue';
 import { Size } from '../../shared';
-import type { VueFluxConfig, VueFluxEmits } from '../../components';
+import type { VueFluxConfig, VueFluxEmits } from '../../components/VueFlux/types';
 import Timers from '../Timers/Timers';
 
 export default class Display {
@@ -10,7 +10,6 @@ export default class Display {
 	size: Size = new Size();
 	readonly timers: Timers;
 
-	private resizeTimer: ReturnType<typeof setTimeout> | null = null;
 	private readonly resizeDebounceDelay = 150;
 
 	constructor(
@@ -50,11 +49,7 @@ export default class Display {
 
 	removeResizeListener() {
 		window.removeEventListener('resize', this.onResize);
-
-		if (this.resizeTimer !== null) {
-			clearTimeout(this.resizeTimer);
-			this.resizeTimer = null;
-		}
+		this.timers.clear('displayResize');
 	}
 
 	getAspectRatio() {
